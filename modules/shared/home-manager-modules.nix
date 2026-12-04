@@ -6,6 +6,8 @@ let
   email = "contact@fabienlefrapper.me";
 in
 {
+  imports = [ ./terminal.nix ];
+
   programs.thunderbird = {
     enable = true;
     profiles.default = {

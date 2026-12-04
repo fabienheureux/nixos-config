@@ -48,66 +48,6 @@ in
               theme = Gruvbox Light
               keybind = shift+enter=text:\x1b\r
             '';
-
-            ".config/helix/config.toml".text = ''
-              theme = "gruvbox_light"
-
-              [editor]
-              mouse = false
-
-              [editor.file-picker]
-              hidden = false
-            '';
-
-            ".config/helix/languages.toml".text = ''
-              [[language]]
-              name = "html"
-              language-servers = [ "tailwindcss-ls", "vscode-html-language-server", "djlsp" ]
-              auto-format = false
-              formatter = { command = "uvx", args = ["djade", "-"] }
-
-              [language-server.djlsp]
-              command = "uvx"
-              args = ["--from", "django-template-lsp", "djlsp"]
-
-              [[language]]
-              name = "css"
-              language-servers = [ "vscode-css-language-server", "tailwindcss-ls" ]
-              formatter = { command = "npx", args = ["prettier", "--parser", "css"] }
-
-              [[language]]
-              name = "javascript"
-              formatter = { command = "npx", args = ["prettier", "--parser", "babel"] }
-
-              [[language]]
-              name = "typescript"
-              language-servers = [ "typescript-language-server", "vscode-eslint-language-server" ]
-              formatter = { command = "npx", args = ["prettier", "--parser", "typescript"] }
-
-              [[language]]
-              name = "python"
-              roots = ["pyproject.toml", ".git", ".venv/", "poetry.lock"]
-              language-servers = ["pyright", "ruff"]
-              formatter = { command = "ruff", args = ["format", "-"]}
-
-              [[language]]
-              name = "rust"
-              language-servers = [ "rust-analyzer" ]
-              formatter = { command = "rustfmt" }
-
-              [language-server.pyright]
-              command = "uvx"
-              args = ["--from", "pyright", "pyright-langserver", "--stdio"]
-
-              [language-server.ruff]
-              command = "uvx"
-              args = ["ruff", "server"]
-
-              [language-server.tailwindcss-ls]
-              command = "tailwindcss-language-server"
-              args = ["--stdio"]
-              config = { userLanguages = { html = "html", css = "css", javascript = "javascript", typescript = "typescript" } }
-            '';
           }
         ];
 
