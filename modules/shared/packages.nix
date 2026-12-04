@@ -46,6 +46,7 @@ with pkgs; [
   jq
   ncdu
   ripgrep
+  tmux
   tree
   unrar
   unzip
@@ -64,11 +65,16 @@ with pkgs; [
 
   # Editor
   helix
-  zed-editor
+  kitty
+  pandoc
 
   # Task runner and version manager
   just
   mise
+
+  # Ruby build deps (mise compiles Ruby from source via ruby-build)
+  autoconf
+  gnumake
 
   # Diff and search
   difftastic
@@ -90,4 +96,9 @@ with pkgs; [
   uv
   ruff
   prettierd
+
+  # Collaboration
+  teams
+  # discord
+  # telegram
 ]

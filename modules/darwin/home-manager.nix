@@ -25,6 +25,10 @@ in
   homebrew = {
     enable = true;
     casks = pkgs.callPackage ./casks.nix {};
+    onActivation = {
+      autoUpdate = true;
+      upgrade = true;
+    };
   };
 
   # Enable home-manager
@@ -60,11 +64,11 @@ in
               name = "html"
               language-servers = [ "tailwindcss-ls", "vscode-html-language-server", "djlsp" ]
               auto-format = false
-              formatter = { command = "djade", args = [] }
+              formatter = { command = "uvx", args = ["djade", "-"] }
 
               [language-server.djlsp]
               command = "uvx"
-              args = ["djlsp"]
+              args = ["--from", "django-template-lsp", "djlsp"]
 
               [[language]]
               name = "css"
@@ -73,11 +77,11 @@ in
 
               [[language]]
               name = "javascript"
-              formatter = { command = "npx", args = ["prettier"] }
+              formatter = { command = "npx", args = ["prettier", "--parser", "babel"] }
 
               [[language]]
               name = "typescript"
-              language-servers = [ { name = "efm-lsp-prettier", only-features = [ "format" ] }, "typescript-language-server", "vscode-eslint-language-server" ]
+              language-servers = [ "typescript-language-server", "vscode-eslint-language-server" ]
               formatter = { command = "npx", args = ["prettier", "--parser", "typescript"] }
 
               [[language]]
@@ -98,10 +102,6 @@ in
               [language-server.ruff]
               command = "uvx"
               args = ["ruff", "server"]
-              environment = { "RUFF_TRACE" = "messages" }
-
-              [language-server.efm-lsp-prettier]
-              command = "efm-langserver"
 
               [language-server.tailwindcss-ls]
               command = "tailwindcss-language-server"

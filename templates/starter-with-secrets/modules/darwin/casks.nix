@@ -9,13 +9,14 @@ _:
   "cursor"
 
   # Productivity Tools
-  "raycast"
+  # "raycast"
+  "teams"
 
   # Browsers
   "google-chrome"
 
   # Communication Tools - Examples (uncomment as needed)
-  # "discord"
+  "discord"
   # "notion"
   # "slack"
   # "telegram"

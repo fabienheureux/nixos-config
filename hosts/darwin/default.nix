@@ -32,12 +32,20 @@ let user = "fabienlefrapper"; in
     '';
   };
 
+  # Mount alfred's "files" SMB share (archives, images, musique…) at login.
+  # Credentials come from Finder's keychain entry for alfred.bunny-dace.ts.net;
+  # over Tailscale, so it works at home and away. `open` returns once mounted.
+  launchd.user.agents.mount-alfred-files.serviceConfig = {
+    ProgramArguments = [ "/usr/bin/open" "-g" "smb://fabien@alfred.bunny-dace.ts.net/files" ];
+    RunAtLoad = true;
+  };
+
   # Turn off NIX_PATH warnings now that we're using flakes
 
   # Load configuration that is shared across systems
   environment.systemPackages = with pkgs; [
     agenix.packages."${pkgs.system}".default
-  ] ++ (lib.filter (p: p != zed-editor) (import ../../modules/shared/packages.nix { inherit pkgs; }));
+  ] ++ (lib.filter (p: p != zed-editor && p != teams) (import ../../modules/shared/packages.nix { inherit pkgs; }));
 
   system = {
     checks.verifyNixPath = false;

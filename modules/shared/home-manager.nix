@@ -22,6 +22,20 @@ let name = "Fabien Le Frapper";
       fish_add_path $HOME/.local/bin
       fish_add_path $HOME/.local/share/bin
 
+      # mise version manager
+      # ruby-build compiles Ruby from source and can't find libyaml (psych ext):
+      # nixpkgs splits headers into a separate `dev` output that never lands in
+      # the profile, so point at the store paths directly.
+      set -gx CPPFLAGS "-I${pkgs.libyaml.dev}/include"
+      set -gx LDFLAGS "-L${pkgs.libyaml.out}/lib"
+      set -gx PKG_CONFIG_PATH "${pkgs.libyaml.dev}/lib/pkgconfig"
+      mise activate fish | source
+
+      # Homebrew (casks are declared in modules/darwin/casks.nix)
+      if test -x /opt/homebrew/bin/brew
+        /opt/homebrew/bin/brew shellenv fish | source
+      end
+
       # OrbStack integration
       source ~/.orbstack/shell/init2.fish 2>/dev/null || true
 

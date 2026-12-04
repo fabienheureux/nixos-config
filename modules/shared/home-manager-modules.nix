@@ -10,9 +10,22 @@ in
     enable = true;
     profiles.default = {
       isDefault = true;
-      settings =
-        # Load calendar settings from the private secrets repo
-        import "${secrets}/thunderbird-calendars.nix";
+      # halo.spaces: https://github.com/sruf79/halo-spaces (bump url + hash to update)
+      extensions = [
+        (pkgs.runCommand "halo-spaces-3.14.1" {
+          passthru.addonId = "mail-cards@sebastian.local";
+          src = pkgs.fetchurl {
+            url = "https://github.com/sruf79/halo-spaces/releases/download/v3.14.1/halo-spaces-3.14.1.xpi";
+            sha256 = "0mzvajnhxkdbz3g555rpvwjr531grm6zsjngqdfdzwx7lmqjb101";
+          };
+        } ''
+          d=$out/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}
+          mkdir -p $d && cp $src $d/mail-cards@sebastian.local.xpi
+        '')
+      ];
+      settings = {
+        "extensions.autoDisableScopes" = 0; # enable nix-installed extensions without a click
+      };
     };
   };
 
